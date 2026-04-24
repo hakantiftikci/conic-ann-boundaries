@@ -1,0 +1,810 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\begin_preamble
+\usepackage{tikz}
+\end_preamble
+\use_default_options true
+\maintain_unincluded_children no
+\language american
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification default
+\crossref_package refstyle
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+begin{figure}[htbp]
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+centering
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+begin{tikzpicture}[scale=0.9,
+ >=stealth]
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+% --- Set styles for clean look (matching Concrete Roman tone) ---
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+tikzset{
+\end_layout
+
+\begin_layout Plain Layout
+    neuron/.style={circle,
+ draw=black,
+ minimum size=0.8cm,
+ fill=gray!10,
+ font=
+\backslash
+small},
+\end_layout
+
+\begin_layout Plain Layout
+    data0/.style={circle,
+ draw=black,
+ fill=white,
+ inner sep=1pt},
+\end_layout
+
+\begin_layout Plain Layout
+    data1/.style={circle,
+ draw=black,
+ fill=black,
+ inner sep=1pt},
+\end_layout
+
+\begin_layout Plain Layout
+    focus/.style={star,
+ star points=5,
+ star point ratio=2.25,
+ draw=black,
+ fill=black!70,
+ inner sep=0.5pt,
+ minimum size=6pt}
+\end_layout
+
+\begin_layout Plain Layout
+}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+% ==============================================================================
+\end_layout
+
+\begin_layout Plain Layout
+% LEFT PANEL:
+ STANDARD NEURON (Hyperplane)
+\end_layout
+
+\begin_layout Plain Layout
+% ==============================================================================
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+begin{scope}[shift={(0,0)}]
+\end_layout
+
+\begin_layout Plain Layout
+    % Title
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node at (2,
+ 5.5) {
+\backslash
+textbf{Standard Perceptron}};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    % Simple Architecture
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[anchor=east] (x_in) at (-0.5,
+ 4.5) {Input $
+\backslash
+mathbf{x} 
+\backslash
+in 
+\backslash
+mathbb{R}^n$};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[neuron] (n1) at (2,
+ 4.5) {$
+\backslash
+phi(
+\backslash
+mathbf{w}^T 
+\backslash
+mathbf{x} + b)$};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[->,
+ thick] (x_in) -- node[above,
+ font=
+\backslash
+scriptsize] {linear} (n1);
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    % Geometric Result
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[fill=gray!5] (0,0) rectangle (4,4);
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    % Data
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[data0] at (1,1) {};
+ 
+\backslash
+node[data0] at (0.5,2.5) {};
+ 
+\backslash
+node[data0] at (2,1) {};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[data1] at (3,3) {};
+ 
+\backslash
+node[data1] at (3.5,1.5) {};
+ 
+\backslash
+node[data1] at (2.5,3.5) {};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    % Decision Boundary (w'x + b = 0)
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[black!30,
+ dashed] (-0.2,0.5) -- (4,3.2);
+ % Directrix 1
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[thick] (-0.2,
+ 1.2) -- node[below,
+ pos=0.8,
+ sloped,
+ font=
+\backslash
+scriptsize] {boundary ($g(
+\backslash
+mathbf{x})=0$)} (4,
+ 3.9);
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[anchor=north] at (2,
+ -0.2) {Geometric Primitive:
+ 
+\backslash
+textbf{Hyperplane}};
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{scope}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+% ==============================================================================
+\end_layout
+
+\begin_layout Plain Layout
+% RIGHT PANEL:
+ CONIC NEURON (Focal-Directrix)
+\end_layout
+
+\begin_layout Plain Layout
+% ==============================================================================
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+begin{scope}[shift={(7,0)}]
+\end_layout
+
+\begin_layout Plain Layout
+    % Title
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node at (2.5,
+ 5.5) {
+\backslash
+textbf{Focal-Directrix Neuron}};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    % Simple Architecture
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[anchor=east] (x_in_c) at (-0.5,
+ 4.5) {Input $
+\backslash
+mathbf{x} 
+\backslash
+in 
+\backslash
+mathbb{R}^n$};
+\end_layout
+
+\begin_layout Plain Layout
+    % We use an "unsquared" conic definition for automatic differentiation
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[neuron] (n2) at (2.5,
+ 4.5) {$
+\backslash
+|
+\backslash
+mathbf{x}-
+\backslash
+mathbf{f}
+\backslash
+| - e
+\backslash
+cdot
+\backslash
+text{dist}(
+\backslash
+mathbf{x},L)$};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[->,
+ thick] (x_in_c) -- node[above,
+ font=
+\backslash
+scriptsize,
+ text width=2cm,
+ align=center] {geometric distance field} (n2);
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    % Geometric Result
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[fill=gray!5] (0,0) rectangle (5,4);
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    % Data
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[data0] at (1.5,1) {};
+ 
+\backslash
+node[data0] at (1,2.5) {};
+ 
+\backslash
+node[data0] at (2.5,1) {};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[data1] at (3.5,3) {};
+ 
+\backslash
+node[data1] at (4,1.5) {};
+ 
+\backslash
+node[data1] at (3,3.5) {};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    % -- Defining the Conic parameters (Hyperbola,
+ e > 1) ---
+\end_layout
+
+\begin_layout Plain Layout
+    % Directrix L:
+ x=2
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[black!50,
+ dotted,
+ thick] (2,
+ 0) -- node[above,
+ font=
+\backslash
+scriptsize] {Directrix $L$} (2,
+ 4);
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    % Focus f:
+ (0.5,
+ 2)
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[focus] (f) at (0.5,
+ 2) {};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[below,
+ font=
+\backslash
+scriptsize] at (f.south) {Focus $
+\backslash
+mathbf{f}$};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    % Boundary (Hyperbola branch) g(x) = 0
+\end_layout
+
+\begin_layout Plain Layout
+    % For e=1.5,
+ directrix x=2,
+ focus (-1,
+ 2)
+\end_layout
+
+\begin_layout Plain Layout
+    % The right branch (which we use) is:
+ (x+2.2)^2 / 0.9^2 - (y-2)^2 / 1.2^2 = 1
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[thick] plot[smooth,domain=0.2:3.8] (
+\end_layout
+
+\begin_layout Plain Layout
+        { 0.9*cosh(
+\backslash
+x) + 3.1 },
+ % x values (shifted)
+\end_layout
+
+\begin_layout Plain Layout
+        { 1.2*sinh(
+\backslash
+x) + 2 }   % y values
+\end_layout
+
+\begin_layout Plain Layout
+    ) node[below,
+ pos=0.8,
+ sloped,
+ font=
+\backslash
+scriptsize] {boundary};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[thick] plot[smooth,domain=0.2:3.8] ( { 0.9*cosh(
+\backslash
+x) + 3.1 },
+ { -1.2*sinh(
+\backslash
+x) + 2 } );
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+    % Illustrating the Ratio ( ||x-f|| = e * d(x,L) )
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node (px) at (4.3,
+ 3.2) [circle,
+ fill=black,
+ inner sep=1pt,
+ label=right:$
+\backslash
+mathbf{x}$] {};
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    % d1:
+ ||x-f||
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[blue,
+ thick] (f) -- node[above,
+ pos=0.5,
+ sloped,
+ font=
+\backslash
+scriptsize] {$d_1 = 
+\backslash
+|
+\backslash
+mathbf{x}-
+\backslash
+mathbf{f}
+\backslash
+|$} (px);
+\end_layout
+
+\begin_layout Plain Layout
+    % d2:
+ dist(x,L)
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[red,
+ thick] (px) -- node[below,
+ pos=0.5,
+ font=
+\backslash
+scriptsize] {$d_2 = d(
+\backslash
+mathbf{x},L)$} (2,
+ 3.2);
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw[red,
+ dashed] (2,
+ 3.2) -- (px);
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+draw (2,
+ 3.2) -- (2,
+ 3.3) -- (1.9,
+ 3.3) -- (1.9,
+ 3.2) -- cycle;
+ % Right angle symbol
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+node[anchor=north] at (2.5,
+ -0.2) {Geometric Primitive:
+ 
+\backslash
+textbf{Conic Branch}};
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{scope}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{tikzpicture}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+caption{Comparison of decision boundary primitives.
+ (Left) The standard neuron partitions space with a hyperplanar cut.
+ (Right) The proposed neuron utilizes the focal-directrix distance ratio,
+ $d_1/d_2 = e$,
+ naturally forming a curved,
+ connected manifold that wraps around the focus point.}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+label{fig:conic_boundary}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{figure}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Acknowledgments
+\end_layout
+
+\begin_layout Subsection
+AI-Human Collaboration Statement
+\end_layout
+
+\begin_layout Standard
+This research was conducted as a collaborative partnership between the Human Lead and AI Research Collaborators (Google Gemini 3 Flash and Anthropic Claude 3.5 Sonnet).
+ The project follows a "Co-Pilot" research methodology,
+ defined by the following distribution of contributions:
+\end_layout
+
+\begin_layout Itemize
+Conceptual Development & Domain Oversight:
+ The Human Lead identified the necessity for non-linear,
+ single-branch decision boundaries in high-stakes engineering contexts.
+ The AI Collaborator (Gemini) synthesized geometric principles to propose the Focal-Directrix formulation as a solution to the "ghost branch" topological issues found in traditional quadric neurons.
+\end_layout
+
+\begin_layout Itemize
+Literature Synthesis:
+ The AI Collaborator performed a comparative analysis of historical studies from the 1990s regarding conic and quadratic neural layers,
+ identifying the novelty of the proposed single-branch constraint and its advantages for robust control.
+\end_layout
+
+\begin_layout Itemize
+Mathematical & Software Implementation:
+ The AI Collaborator generated the functional implementation using JAX.
+ This included the derivation of the vectorized conic layer,
+ the application of softplus constraints for eccentricity stability,
+ and the integration of the optax optimization loop.
+\end_layout
+
+\begin_layout Itemize
+Testing & Validation:
+ The Human Lead directed the experimental setup using the "Two Moons" benchmark.
+ The AI Collaborator optimized the learning rates and neuron counts (scaling from 4 to 8 neurons) to achieve full classification coverage while maintaining geometric interpretability.
+\end_layout
+
+\begin_layout Itemize
+Documentation & Technical Writing:
+ The draft abstract,
+ research project title,
+ and GitHub documentation were iteratively refined through a collaborative dialogue between the Human and AI.
+\end_layout
+
+\begin_layout Standard
+Integrity Statement:
+ All theoretical claims and code outputs generated by the AI were reviewed,
+ tested,
+ and validated by the Human Lead to ensure technical accuracy and adherence to engineering safety standards.
+\end_layout
+
+\end_body
+\end_document
